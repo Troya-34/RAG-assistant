@@ -1,0 +1,54 @@
+project/
+├── README.md
+├── main.py
+├── bot.py
+├── config.py
+├── requirements.txt
+├── setup.py
+├── test_bot.py
+├── prompts.py
+├── START_HERE.md
+├── RAG_GUIDE.md
+├── .env
+├── .env.example
+├── .gitignore
+│
+├── handlers/
+│   ├── __init__.py
+│   ├── start.py
+│   ├── text.py
+│   ├── voice.py
+│   └── coordinator.py
+│
+├── services/
+│   ├── __init__.py
+│   ├── openai_client.py
+│   ├── router.py
+│   ├── stt.py
+│   └── coordinator.py
+│
+├── rag/
+│   ├── __init__.py
+│   ├── loader.py
+│   ├── index.py
+│   └── query.py
+│
+├── utils/
+│   ├── __init__.py
+│   ├── logging.py
+│   └── helpers.py
+│
+├── data/
+│   └── documents/
+│
+├── memory/
+│   ├── __init__.py
+│   └── session_memory.py
+│
+├── cache/
+│   ├── __init__.py
+│   └── response_cache.py
+│
+└── tools/
+    ├── __init__.py
+    └── google_sheets_addresses.py
