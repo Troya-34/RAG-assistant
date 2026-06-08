@@ -39,7 +39,7 @@ ENV/
 # Data
 data/embeddings.db
 data/chroma_db/
-data/documents/*
+
 !data/documents/.gitkeep
 cache/responses.json
 *.ogg
