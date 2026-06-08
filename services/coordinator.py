@@ -145,14 +145,14 @@ async def resolve_question(question_id: str, coordinator_answer: str) -> bool:
         with open(faq_path, "a", encoding="utf-8") as f:
             f.write(entry)
 
-        # Immediately add this new pair to vector index.
+        # Сразу добавляем новую пару вопрос/ответ в векторный индекс.
         chunks = document_loader.load_text(entry, source=faq_path.name)
         vector_index.add_documents(chunks)
     except Exception as e:
         logger.error(f"Failed to resolve escalated question {question_id}: {e}", exc_info=True)
         return False
 
-    # Mark as resolved only after all side effects succeeded
+    # Помечаем как решённый только после успешного выполнения всех побочных действий
     PENDING_QUESTIONS.pop(question_id, None)
     stale_message_ids = [
         message_id

@@ -58,7 +58,7 @@ async def get_addresses_by_city(city: str) -> List[str]:
     headers = values[header_row_index]
     data_rows = values[header_row_index + 1 :]
 
-    # Resolve column indices from header row (works even if there are duplicate/empty headers).
+    # Определяем индексы колонок по заголовкам (работает даже при дублях/пустых заголовках).
     city_col_idx = None
     address_col_idx = None
     for idx, col_name in enumerate(headers):
@@ -87,7 +87,7 @@ async def get_addresses_by_city(city: str) -> List[str]:
         if address:
             result.append(address)
 
-    # Preserve order, remove duplicates.
+    # Сохраняем порядок, убираем дубликаты.
     unique = list(dict.fromkeys(result))
     logger.info(f"Google Sheets lookup for city '{city}': {len(unique)} addresses")
     return unique

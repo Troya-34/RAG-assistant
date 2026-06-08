@@ -26,7 +26,7 @@ async def test():
 if __name__ == "__main__":
     result = asyncio.run(test())
     if result:
-        print("\n✅ Бот настроен правильно! Можете запускать: python main.py")
+        print("\n✅ Бот настроен правильно! Можно запускать: python main.py")
     else:
-        print("\n❌ Проверьте TELEGRAM_BOT_TOKEN в .env файле")
+        print("\n❌ Проверьте TELEGRAM_BOT_TOKEN в файле .env")
 

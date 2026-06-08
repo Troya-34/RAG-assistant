@@ -52,7 +52,7 @@ def convert_ogg_to_wav(ogg_path: Union[str, Path]) -> Path:
     wav_path = ogg_path.with_suffix('.wav')
     
     try:
-        # Use ffmpeg directly to avoid pydub/audioop compatibility issues on Python 3.13+
+        # Используем ffmpeg напрямую, чтобы обойти проблемы совместимости pydub/audioop на Python 3.13+
         result = subprocess.run(
             [
                 "ffmpeg",

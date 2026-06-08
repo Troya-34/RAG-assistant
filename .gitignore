@@ -51,6 +51,8 @@ tools/service-account*.json
 
 # Logs
 *.log
+*.csv
+logs.db
 
 # Tests / coverage
 .pytest_cache/

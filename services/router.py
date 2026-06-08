@@ -42,14 +42,14 @@ async def route_text_request(
         Response dictionary with 'text' and optional metadata
     """
     try:
-        # Bot works in single RAG mode.
+        # Бот работает в единственном режиме RAG.
         mode = BotMode.RAG
         
-        # Get conversation history snapshot (avoid mutating shared list in-place)
+        # Берём снимок истории диалога (не мутируем общий список in-place)
         history = list(user_sessions.get_history(user_id))
         messages = history + [{"role": "user", "content": text}]
         
-        # Route based on mode
+        # Маршрутизируем по режиму
         if mode == BotMode.RAG:
             cached_answer = response_cache.get(text, mode=BotMode.RAG)
             if cached_answer:
@@ -57,7 +57,7 @@ async def route_text_request(
                 response_text = cached_answer
                 source = SOURCE_CACHE_LABEL
             else:
-            # Use RAG for knowledge base queries
+            # Используем RAG для запросов к базе знаний
                 from rag.query import query_knowledge_base_with_confidence
                 rag_result = await query_knowledge_base_with_confidence(
                     text,
@@ -82,14 +82,14 @@ async def route_text_request(
                     response_cache.set(text, response_text, mode=BotMode.RAG)
                     source = SOURCE_RAG_LABEL
         else:
-            # Standard GPT response
+            # Стандартный ответ GPT
             response_text = await openai_client.generate_text_response(messages)
             source = None
         
-        # Add user message to history once
+        # Один раз добавляем сообщение пользователя в историю
         user_sessions.add_message(user_id, "user", text)
 
-        # Add assistant response to history
+        # Добавляем ответ ассистента в историю
         user_sessions.add_message(user_id, "assistant", response_text)
         
         logger.info(f"Text request processed for user {user_id}")
@@ -123,11 +123,11 @@ async def route_voice_request(
         Response dictionary with 'text' and 'transcription'
     """
     try:
-        # Transcribe voice to text
+        # Расшифровываем голос в текст
         logger.debug(f"Transcribing voice for user {user_id}")
         transcription = await transcribe_voice_message(voice_path)
         
-        # Process text request
+        # Обрабатываем как текстовый запрос
         text_response = await route_text_request(user_id, transcription, chat_id=chat_id)
         
         logger.info(f"Voice request processed for user {user_id}")

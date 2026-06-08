@@ -13,18 +13,18 @@ def create_env_file():
     env_example = Path(".env.example")
     
     if env_file.exists():
-        print("✓ .env file already exists")
+        print("✓ Файл .env уже существует")
         return
     
     if not env_example.exists():
-        print("⚠ .env.example not found")
+        print("⚠ Файл .env.example не найден")
         return
     
-    # Copy example to .env
+    # Копируем шаблон в .env
     content = env_example.read_text()
     env_file.write_text(content)
-    print("✓ Created .env file from template")
-    print("⚠ Don't forget to add your API keys!")
+    print("✓ Файл .env создан из шаблона")
+    print("⚠ Не забудьте добавить ваши API-ключи!")
 
 
 def create_directories():
@@ -38,12 +38,12 @@ def create_directories():
     for directory in directories:
         path = Path(directory)
         path.mkdir(parents=True, exist_ok=True)
-        print(f"✓ Created directory: {directory}")
+        print(f"✓ Создана директория: {directory}")
 
 
 def check_dependencies():
     """Check if required dependencies are installed."""
-    print("\nChecking dependencies...")
+    print("\nПроверка зависимостей...")
     
     required = [
         "telebot",
@@ -64,8 +64,8 @@ def check_dependencies():
             missing.append(package)
     
     if missing:
-        print(f"\n⚠ Missing packages: {', '.join(missing)}")
-        print("Run: pip install -r requirements.txt")
+        print(f"\n⚠ Отсутствуют пакеты: {', '.join(missing)}")
+        print("Запустите: pip install -r requirements.txt")
         return False
     
     return True
@@ -73,7 +73,7 @@ def check_dependencies():
 
 def check_ffmpeg():
     """Check if FFmpeg is installed."""
-    print("\nChecking FFmpeg...")
+    print("\nПроверка FFmpeg...")
     import subprocess
     
     try:
@@ -83,13 +83,13 @@ def check_ffmpeg():
             timeout=5
         )
         if result.returncode == 0:
-            print("✓ FFmpeg is installed")
+            print("✓ FFmpeg установлен")
             return True
     except (subprocess.TimeoutExpired, FileNotFoundError):
         pass
     
-    print("✗ FFmpeg not found")
-    print("Please install FFmpeg for audio processing:")
+    print("✗ FFmpeg не найден")
+    print("Установите FFmpeg для обработки аудио:")
     print("  Windows: https://ffmpeg.org/download.html")
     print("  Linux: sudo apt-get install ffmpeg")
     print("  Mac: brew install ffmpeg")
@@ -99,38 +99,38 @@ def check_ffmpeg():
 def main():
     """Main setup function."""
     print("=" * 60)
-    print("Personal Assistant Bot - Setup")
+    print("Personal Assistant Bot - Настройка")
     print("=" * 60)
     
-    # Create directories
-    print("\n1. Creating directories...")
+    # Создаём директории
+    print("\n1. Создание директорий...")
     create_directories()
     
-    # Create .env file
-    print("\n2. Setting up environment...")
+    # Создаём .env файл
+    print("\n2. Настройка окружения...")
     create_env_file()
     
-    # Check dependencies
-    print("\n3. Checking Python dependencies...")
+    # Проверяем зависимости
+    print("\n3. Проверка Python-зависимостей...")
     deps_ok = check_dependencies()
     
-    # Check FFmpeg
-    print("\n4. Checking FFmpeg...")
+    # Проверяем FFmpeg
+    print("\n4. Проверка FFmpeg...")
     ffmpeg_ok = check_ffmpeg()
     
-    # Summary
+    # Итог
     print("\n" + "=" * 60)
-    print("Setup Summary")
+    print("Итог настройки")
     print("=" * 60)
     
     if deps_ok and ffmpeg_ok:
-        print("✓ Setup complete!")
-        print("\nNext steps:")
-        print("1. Edit .env file and add your API keys")
-        print("2. Place documents in data/documents/ (optional)")
-        print("3. Run: python main.py")
+        print("✓ Настройка завершена!")
+        print("\nДальнейшие шаги:")
+        print("1. Отредактируйте .env и добавьте API-ключи")
+        print("2. Поместите документы в data/documents/ (необязательно)")
+        print("3. Запустите: python main.py")
     else:
-        print("⚠ Setup incomplete. Please fix the issues above.")
+        print("⚠ Настройка не завершена. Исправьте ошибки выше.")
         sys.exit(1)
 
 

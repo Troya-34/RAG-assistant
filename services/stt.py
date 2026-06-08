@@ -25,7 +25,7 @@ async def transcribe_voice_message(audio_path: Union[str, Path]) -> str:
     wav_path = None
     
     try:
-        # Convert OGG to WAV if needed
+        # Конвертируем OGG в WAV при необходимости
         if audio_path.suffix.lower() == '.ogg':
             logger.debug(f"Converting OGG to WAV: {audio_path}")
             wav_path = convert_ogg_to_wav(audio_path)
@@ -33,7 +33,7 @@ async def transcribe_voice_message(audio_path: Union[str, Path]) -> str:
         else:
             transcription_path = audio_path
         
-        # Transcribe using OpenAI Whisper
+        # Расшифровываем через OpenAI Whisper
         text = await openai_client.transcribe_audio(transcription_path)
         
         logger.info(f"Transcription completed: {len(text)} characters")
@@ -44,7 +44,7 @@ async def transcribe_voice_message(audio_path: Union[str, Path]) -> str:
         raise
         
     finally:
-        # Cleanup converted file if created
+        # Удаляем конвертированный файл, если он был создан
         if wav_path and wav_path != audio_path:
             cleanup_file(wav_path)
 

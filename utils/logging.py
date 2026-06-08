@@ -42,14 +42,14 @@ def setup_logging(name: Optional[str] = None, level: Optional[str] = None) -> lo
     """
     logger = logging.getLogger(name)
     
-    # Set logging level
+    # Устанавливаем уровень логирования
     log_level = getattr(logging, level or LOG_LEVEL)
     logger.setLevel(log_level)
     
-    # Remove existing handlers to avoid duplicates
+    # Удаляем существующие обработчики, чтобы избежать дублирования
     logger.handlers.clear()
     
-    # Console handler with colors
+    # Консольный обработчик с цветами
     console_handler = logging.StreamHandler(sys.stdout)
     console_handler.setLevel(log_level)
     console_formatter = ColoredFormatter(
@@ -59,7 +59,7 @@ def setup_logging(name: Optional[str] = None, level: Optional[str] = None) -> lo
     console_handler.setFormatter(console_formatter)
     logger.addHandler(console_handler)
     
-    # File handler
+    # Файловый обработчик
     file_handler = logging.FileHandler(LOG_FILE, encoding='utf-8')
     file_handler.setLevel(log_level)
     file_formatter = logging.Formatter(
@@ -72,6 +72,6 @@ def setup_logging(name: Optional[str] = None, level: Optional[str] = None) -> lo
     return logger
 
 
-# Create default logger
+# Создаём логгер по умолчанию
 logger = setup_logging('bot')
 

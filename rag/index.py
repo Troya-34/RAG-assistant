@@ -29,12 +29,12 @@ class VectorIndex:
         self.persist_directory = Path(persist_directory)
         self.persist_directory.mkdir(parents=True, exist_ok=True)
         
-        # Initialize embeddings
+        # Инициализируем embeddings
         self.embeddings = OpenAIEmbeddings(
             openai_api_key=OPENAI_API_KEY
         )
         
-        # Initialize or load vector store
+        # Инициализируем или загружаем векторное хранилище
         self.vectorstore = None
         self._load_or_create_vectorstore()
     
@@ -129,19 +129,19 @@ class VectorIndex:
             Number of documents indexed
         """
         try:
-            # Clear existing index if requested
+            # Очищаем существующий индекс при запросе
             if force_reindex:
                 logger.info("Clearing existing index")
                 self.clear_index()
             
-            # Load documents
+            # Загружаем документы
             documents = document_loader.load_directory(directory)
             
             if not documents:
                 logger.warning("No documents found to index")
                 return 0
             
-            # Add to vector store
+            # Добавляем в векторное хранилище
             self.add_documents(documents)
             
             logger.info(f"Indexed {len(documents)} document chunks")
@@ -154,7 +154,7 @@ class VectorIndex:
     def clear_index(self):
         """Clear the entire vector store."""
         try:
-            # Delete and recreate
+            # Удаляем и пересоздаём
             import shutil
             if self.persist_directory.exists():
                 shutil.rmtree(self.persist_directory)
@@ -176,7 +176,7 @@ class VectorIndex:
             Dictionary with statistics
         """
         try:
-            # ChromaDB collection stats
+            # Статистика коллекции ChromaDB
             collection = self.vectorstore._collection
             count = collection.count()
             
@@ -190,6 +190,6 @@ class VectorIndex:
             return {"error": str(e)}
 
 
-# Global index instance
+# Глобальный экземпляр индекса
 vector_index = VectorIndex()
 

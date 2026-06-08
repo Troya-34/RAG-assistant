@@ -7,14 +7,17 @@ import asyncio
 import sys
 
 from bot import bot
+from db_logger import init_database_logger
 from utils.logging import logger
 
 
 async def setup_bot():
     """Setup bot with handlers and initialize RAG if needed."""
     logger.info("Bot starting up...")
+    init_database_logger("logs.db")
+    logger.info("Database logger initialized: logs.db")
     
-    # Import handlers (they will register themselves via decorators)
+    # Импортируем handlers (они регистрируются через декораторы)
     try:
         from handlers import start, coordinator, text, voice
         logger.info("Handlers imported successfully")
@@ -22,19 +25,19 @@ async def setup_bot():
         logger.error(f"Error importing handlers: {e}", exc_info=True)
         raise
     
-    # Initialize RAG index if documents exist
+    # Инициализируем RAG-индекс, если есть документы
     try:
         from rag.index import vector_index
         from config import DOCUMENTS_DIR, RAG_FORCE_REINDEX_ON_START
         
-        # Check if documents directory has files
+        # Проверяем, есть ли файлы в директории документов
         docs = list(DOCUMENTS_DIR.glob('*'))
         docs = [d for d in docs if d.is_file() and d.suffix in ['.pdf', '.txt', '.md']]
         
         if docs:
             logger.info(f"Found {len(docs)} documents, indexing...")
-            # On Windows, force reindex can fail if SQLite file is locked.
-            # Keep it configurable; default is safe incremental indexing.
+            # На Windows принудительная переиндексация может падать при блокировке SQLite.
+            # Оставляем это настраиваемым; по умолчанию безопасная инкрементальная индексация.
             count = vector_index.index_documents_directory(
                 force_reindex=RAG_FORCE_REINDEX_ON_START
             )
@@ -65,10 +68,10 @@ async def shutdown_bot():
 async def main():
     """Main function to run the bot."""
     try:
-        # Setup bot
+        # Подготавливаем бота
         await setup_bot()
         
-        # Start polling
+        # Запускаем polling
         logger.info("Starting bot polling...")
         await bot.infinity_polling(
             timeout=10,

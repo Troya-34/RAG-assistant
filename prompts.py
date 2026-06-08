@@ -23,6 +23,7 @@ WELCOME_TEXT_TEMPLATE = """👋 Привет, {user_name}!
 /adress - просмотр адресной программы в твоем городе
 /reset - очистка истории диалога
 /stats - статистика базы знаний
+/logs - выгрузка логов в CSV
 
 Нужна помощь? Просто спроси! 😊"""
 
@@ -31,14 +32,19 @@ HELP_TEXT = """Ваш срочный запрос координатору от�
 RESET_HISTORY_TEXT = "✅ История диалога очищена!\n\nНачнем с чистого листа. Чем могу помочь?"
 STATS_ERROR_TEXT = "⚠️ Ошибка получения статистики базы знаний."
 STATS_ERROR_TEMPLATE = "⚠️ Ошибка получения статистики:\n{error}"
-STATS_TEXT_TEMPLATE = """📊 **Статистика базы знаний**
+LOGS_EXPORT_ERROR_TEXT = "⚠️ Не удалось выгрузить логи в CSV."
+STATS_TEXT_TEMPLATE = """БАЗА ЗНАНИЙ
+Документов Chroma DB: {total_docs}
+Модель LLM: {llm_model}
 
-📄 Документов в индексе: {total_docs}
-💾 Директория: {persist_dir}
+КЕШ
+Записей в кеше: {cache_records}
 
-{status_text}
-
-Бот работает в режиме RAG."""
+ЛОГИ
+Всего запросов: {total_logs}
+Из кеша: {cache_hits}
+Уникальных пользователей: {unique_users}
+Среднее время ответа: {avg_response_time_ms} мс"""
 KB_READY_TEXT = "✅ База знаний готова к использованию!"
 KB_EMPTY_TEXT = "⚠️ База знаний пуста. Добавьте документы в data/documents/"
 

@@ -143,7 +143,7 @@ async def _generate_rag_response(
     Returns:
         Generated response
     """
-    # Prepare messages
+    # Подготавливаем сообщения
     messages = [
         {
             "role": "system",
@@ -151,19 +151,19 @@ async def _generate_rag_response(
         }
     ]
     
-    # Add conversation history if available
+    # Добавляем историю диалога, если она есть
     if conversation_history:
-        # Limit history to avoid token limits
+        # Ограничиваем историю, чтобы не упереться в лимиты токенов
         recent_history = conversation_history[-6:]  # Last 3 exchanges
         messages.extend(recent_history)
     
-    # Add current query
+    # Добавляем текущий запрос
     messages.append({
         "role": "user",
         "content": query
     })
     
-    # Generate response
+    # Генерируем ответ
     response = await openai_client.generate_text_response(messages)
     
     return response
@@ -242,11 +242,11 @@ async def add_document_to_knowledge_base(file_path: str) -> dict:
         from pathlib import Path
         from rag.loader import document_loader
         
-        # Load document
+        # Загружаем документ
         file_path = Path(file_path)
         documents = document_loader.load_document(file_path)
         
-        # Add to index
+        # Добавляем в индекс
         vector_index.add_documents(documents)
         
         logger.info(f"Added {file_path.name} to knowledge base")

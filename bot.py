@@ -9,7 +9,7 @@ from config import TELEGRAM_BOT_TOKEN
 from utils.logging import logger
 
 
-# Create bot instance
+# Создаём экземпляр бота
 bot = AsyncTeleBot(TELEGRAM_BOT_TOKEN, parse_mode='Markdown')
 
 logger.info("Bot instance created")

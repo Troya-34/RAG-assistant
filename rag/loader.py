@@ -36,7 +36,7 @@ class DocumentLoader:
         try:
             file_path = Path(file_path)
             
-            # Select appropriate loader based on file extension
+            # Выбираем подходящий загрузчик по расширению файла
             if file_path.suffix.lower() == '.pdf':
                 loader = PyPDFLoader(str(file_path))
             elif file_path.suffix.lower() in ['.txt', '.md']:
@@ -44,13 +44,13 @@ class DocumentLoader:
             else:
                 raise ValueError(f"Unsupported file format: {file_path.suffix}")
             
-            # Load document
+            # Загружаем документ
             documents = loader.load()
             
-            # Split into chunks
+            # Разбиваем на фрагменты
             chunks = self.text_splitter.split_documents(documents)
             
-            # Add source metadata
+            # Добавляем метаданные источника
             for chunk in chunks:
                 chunk.metadata['source'] = file_path.name
                 chunk.metadata['file_path'] = str(file_path)
@@ -76,10 +76,10 @@ class DocumentLoader:
             directory = Path(directory)
             all_chunks = []
             
-            # Supported file extensions
+            # Поддерживаемые расширения файлов
             supported_extensions = ['.pdf', '.txt', '.md']
             
-            # Find all supported files
+            # Ищем все поддерживаемые файлы
             for file_path in directory.rglob('*'):
                 if file_path.suffix.lower() in supported_extensions:
                     try:
@@ -112,13 +112,13 @@ class DocumentLoader:
             except ImportError:
                 from langchain.schema import Document
             
-            # Create document
+            # Создаём документ
             document = Document(
                 page_content=text,
                 metadata={"source": source}
             )
             
-            # Split into chunks
+            # Разбиваем на фрагменты
             chunks = self.text_splitter.split_documents([document])
             
             logger.info(f"Created {len(chunks)} chunks from text input")
@@ -129,6 +129,6 @@ class DocumentLoader:
             raise
 
 
-# Global loader instance
+# Глобальный экземпляр загрузчика
 document_loader = DocumentLoader()
 

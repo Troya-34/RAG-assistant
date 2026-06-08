@@ -97,6 +97,6 @@ class OpenAIClient:
             logger.error(f"Error transcribing audio: {e}")
             raise
     
-# Global client instance
+# Глобальный экземпляр клиента
 openai_client = OpenAIClient()
 
